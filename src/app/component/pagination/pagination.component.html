@@ -1,0 +1,19 @@
+<nav aria-label="Page navigation example"  >
+  <ul class="pagination   m-auto mt-4 justify-content-center p-1 column-gap-2">
+    <li class="page-item page-link itemNP {{(currentPage()==1)?'disabled':''}}"
+      (click)="newsService.changePage(newsService.page()-1);changeActive('')"
+      > Previous
+    </li>
+    @for(item of indicators() ;track $index){
+      <li class="page-item page-link itemP {{(item.isActive)?'bg-body':''}}"
+        (click)="currentPage.set(item.page);
+          newsService.changePage(item.page)">
+        {{item.page}}
+      </li>
+    }
+    <li class="page-item page-link itemNP {{(currentPage()==indicators().length)?'disabled':''}}"
+      (click)="newsService.changePage(newsService.page()+1);changeActive('next')"
+      >Next
+    </li>
+  </ul>
+</nav>

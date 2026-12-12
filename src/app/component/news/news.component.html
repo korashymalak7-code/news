@@ -1,0 +1,13 @@
+<div class="card p-2" style="width: 18rem">
+  <img src="{{itemInfo().urlToImage ??'assets/images/default.png'}}"
+    #img (error)="img.src='assets/images/default.png'"
+    class="card-img-top img-fluid rounded-3" alt="..."
+  />
+  <div class="card-body">
+    <div class="box">
+      <h5 class="card-title fw-bolder">{{itemInfo().title | slice: 0 : 40 }}</h5>
+       <p  class="card-text">{{ itemInfo().publishedAt | date:'medium' }}</p>
+      <a (click)="newsService.newsInfo.set(itemInfo())" class="btn">see more <i class="fa-solid fa-angles-right fa-fade"></i></a>
+    </div>
+  </div>
+</div>

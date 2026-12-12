@@ -1,0 +1,22 @@
+nav {
+  overflow-x: auto;
+  ul {
+    width: max-content;
+    background-color: #542177;
+    border-radius: 30px;
+    .itemNP {
+      border-radius: 20px;
+      background-color: #8e1ea2;
+      color: #c9beff;
+      cursor: pointer;
+      border: none;
+    }
+    .itemP {
+      border-radius: 50%;
+      background-color: transparent;
+      cursor: pointer;
+      border: none;
+      color: #c9beff;
+    }
+  }
+}

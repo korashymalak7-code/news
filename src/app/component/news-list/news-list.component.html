@@ -1,0 +1,77 @@
+<div class="container my-5">
+  <!-- form -->
+  <div class="box">
+    <form class="w-50 m-auto" (submit)="fireForm($event, category, search)">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="box">
+            <label for="category" class="form-label">Category</label>
+            <select
+            (click)="newsService.selectInput(category)"
+              name="category"
+              id="category"
+              #category
+              class="form-control"
+            >
+              <option value="business" selected>Business</option>
+              <option value="health">Health</option>
+              <option value="science">science</option>
+              <option value="sports">Sports</option>
+              <option value="technology">Technology</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="box">
+            <label for="search" class="form-label">Search</label>
+            <input
+              type="text"
+              id="search"
+              name="search"
+              class="form-control"
+              #search
+              placeholder="Search"
+            />
+          </div>
+        </div>
+      </div>
+      <button class="btn-info btn mt-3">Search</button>
+    </form>
+  </div>
+
+  <!-- news -->
+  <div class="cont-MK mt-4 d-flex justify-content-center align-items-center">
+    <div class="row row-gap-3">
+      @if (newsService.data.error()) {
+        <div class="box alert alert-danger">
+          <h3>Something Went Wrong</h3>
+          <p class="text-center">This preview couldn't be rendered</p>
+        </div>
+      } @else if (newsService.data.isLoading()) {
+        @for (item of newsService.data.value(); track $index) {
+          <div class="col-lg-4 col-md-6 d-flex justify-content-center align-items-center">
+            <app-placeholder></app-placeholder>
+          </div>
+        }
+      } @else {
+        <div class="col-lg-8 d-flex justify-content-center align-items-center">
+          <app-news-info
+            [class.d-none]="
+              newsService.currentNews()?.length == 0 || newsService.currentNews() == undefined
+            "
+          ></app-news-info>
+        </div>
+        @for (item of newsService.currentNews(); track $index) {
+          <div class="col-lg-4 col-md-6 d-flex justify-content-center align-items-center">
+            <app-news [itemInfo]="item"></app-news>
+          </div>
+        } @empty {
+          <img src="assets\images\noData.webp" class="img-fluid" alt="" />
+        }
+      }
+    </div>
+  </div>
+
+  <!-- pagination -->
+  <app-pagination></app-pagination>
+</div>

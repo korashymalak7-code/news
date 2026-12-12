@@ -1,0 +1,26 @@
+@use "./../../../../public/assets/mixins" as *;
+
+.card{
+  position: relative;
+  img{
+    height: 200px;
+  }
+  .card-body{
+    height: 150px;
+    a{
+      color:#fff;
+      @include position($b:10px,$l:10px);
+      background-color: #957ced;
+      border-radius: 20px;
+      i{
+        color: #542177;
+        transition-duration: .5s;
+      }
+      &:hover{
+        i{
+          margin-left: 5px;
+        }
+      }
+    }
+  }
+}
